@@ -1,0 +1,51 @@
+<!-- Moon Phase Widget -->
+<div id="moon-widget" style="max-width:350px; text-align:center; font-family:system-ui, sans-serif; margin:auto;">
+  <img id="moon-img" src="" alt="Moon Phase" style="width:120px; height:auto; margin-bottom:10px; border-radius: 50%; border: 3px solid #30bdf0; object-fit: cover;">
+  <div id="moon-phase" style="font-size:24px; font-weight:700; color:#30bdf0; margin-bottom: 5px;">Loading...</div>
+  <div id="moon-illum" style="font-size:16px; opacity:0.85; margin-bottom:15px;"></div>
+ 
+</div>
+
+<script src="https://unpkg.com/suncalc@1.9.0/suncalc.js"></script>
+<script>
+const images = {
+    'New Moon': 'https://moonphase.today/wp-content/uploads/2025/10/new-moon-phase-diagram-small.webp',
+    'Waxing Crescent': 'https://moonphase.today/wp-content/uploads/2025/10/waxing-crescent-moon-phase-diagram-small.webp',
+    'First Quarter': 'https://moonphase.today/wp-content/uploads/2025/10/first-quarter-moon-phase-diagram-small.webp',
+    'Waxing Gibbous': 'https://moonphase.today/wp-content/uploads/2025/10/waxing-gibbous-moon-phase-diagram-small.webp',
+    'Full Moon': 'https://moonphase.today/wp-content/uploads/2025/10/full-moon-phase-diagram-small.webp',
+    'Waning Gibbous': 'https://moonphase.today/wp-content/uploads/2025/10/waning-gibbous-moon-phase-diagram-small.webp',
+    'Last Quarter': 'https://moonphase.today/wp-content/uploads/2025/10/last-quarter-moon-phase-diagram-small.webp',
+    'Waning Crescent': 'https://moonphase.today/wp-content/uploads/2025/10/waning-crescent-moon-phase-diagram-small.webp'
+};
+
+function getMoonPhaseName(phaseValue, fractionValue) {
+    if (fractionValue >= 0.995) return "Full Moon";
+    if (fractionValue <= 0.005) return "New Moon";
+
+    if (phaseValue < 0.25) return "Waxing Crescent";
+    if (phaseValue < 0.28) return "First Quarter";
+    if (phaseValue < 0.50) return "Waxing Gibbous";
+    if (phaseValue < 0.75) return "Waning Gibbous";
+    if (phaseValue < 0.78) return "Last Quarter";
+    return "Waning Crescent";
+}
+
+function updateMoon(lat, lng){
+    const now = new Date();
+    const moon = SunCalc.getMoonIllumination(now);
+    const phaseName = getMoonPhaseName(moon.phase, moon.fraction); 
+    const illumPercent = Math.round(moon.fraction * 100);
+
+    document.getElementById('moon-phase').textContent = phaseName;
+    document.getElementById('moon-illum').textContent = illumPercent + '% illuminated';
+    document.getElementById('moon-img').src = images[phaseName];
+    document.getElementById('moon-img').alt = phaseName + ' Moon Phase';
+}
+
+updateMoon(31.7683, 35.2137);
+
+    }
+);
+</script>
+  
